@@ -1,7 +1,8 @@
 import { ImgHTMLAttributes, SyntheticEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { IProjectItem } from '@/helpers/data'
-import fallbackImg from '@/assets/logo.png'
+// Brand card shown when a project image fails to load.
+const fallbackImg = '/og.png'
 import { FaGithub, FaExternalLinkAlt, FaArrowRight, FaLock } from 'react-icons/fa'
 import { useTranslation } from 'react-i18next'
 

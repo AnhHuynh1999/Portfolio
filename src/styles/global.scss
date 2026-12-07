@@ -477,22 +477,31 @@ pre {
   text-decoration: none;
 }
 
-.navbar-brand-logo img {
-  height: 42px;
-  width: 42px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid var(--border-glow);
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+.brand-mark {
+  flex-shrink: 0;
+  color: var(--text-primary);
 }
 
+// Wide-tracked wordmark "BẢO ANH | IT" (logo direction 01, Terminal B).
 .navbar-brand-title {
-  font-size: 1.15rem;
-  font-weight: 800;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  margin-right: -0.26em; // the last letter's tracking
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.brand-it {
+  color: var(--accent-purple);
+  border-left: 1px solid var(--accent-purple);
+  margin-left: 0.1em;
+  padding-left: 0.45em;
+  line-height: 0.9;
 }
 
 .nav-link-item {

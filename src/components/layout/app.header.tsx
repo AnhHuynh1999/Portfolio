@@ -6,7 +6,6 @@ import { MdNightlight, MdOutlineLightMode } from 'react-icons/md'
 import { FaPaperPlane, FaSearch } from 'react-icons/fa'
 import { useCurrentApp } from '../context/app.context'
 import { useTranslation } from 'react-i18next'
-import logo from 'assets/logo.png'
 import { toLang } from '@/helpers/seo'
 
 type ThemeContextType = 'light' | 'dark'
@@ -40,8 +39,20 @@ const AppHeader = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
       <Navbar expand='lg' className='navbar-glass-island'>
         <Container fluid className='px-0'>
           <Link className='navbar-brand-logo' to='/'>
-            <img src={logo} alt='Bao Anh Logo' />
-            <span className='navbar-brand-title'>{t('appHeader.brand')}</span>
+            {/* "Terminal B" mark: the B follows the text color per theme; only the cursor is a gradient. */}
+            <svg className='brand-mark' width='27' height='30' viewBox='0 0 148 164' aria-hidden='true'>
+              <defs>
+                <linearGradient id='brand-cursor' x1='0' x2='1'>
+                  <stop offset='0' stopColor='#3b82f6' />
+                  <stop offset='1' stopColor='#ec4899' />
+                </linearGradient>
+              </defs>
+              <path d='M62 4H4v155h66l40-39-44-39 31-39zM4 81h62' fill='none' stroke='currentColor' strokeWidth='9' />
+              <rect x='120' y='154' width='28' height='9' fill='url(#brand-cursor)' />
+            </svg>
+            <span className='navbar-brand-title'>
+              {t('appHeader.brand')} <span className='brand-it'>IT</span>
+            </span>
           </Link>
 
           <div className='d-flex align-items-center gap-2 ms-auto ms-lg-0 order-lg-last'>
