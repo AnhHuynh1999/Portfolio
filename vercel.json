@@ -2,9 +2,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "portfolio-two-azure-14.vercel.app" }],
-      "destination": "https://www.baoanhit.io.vn/:path*",
+      "destination": "https://www.baoanhit.io.vn/:path",
       "permanent": true
     }
   ],
