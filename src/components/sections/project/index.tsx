@@ -41,6 +41,7 @@ const Project = ({ featuredOnly }: IProps) => {
   const clearFilters = () => setSearchParams({}, { replace: true, preventScrollReset: true })
 
   const featured = PROJECTS.filter((p) => p.featured)
+  const Heading = featuredOnly ? 'h2' : 'h1'
   const projects = featuredOnly
     ? (featured.length ? featured : PROJECTS).slice(0, 3)
     : SORTED.filter((p) => (!category || p.category === category) && (!tech || p.tags.includes(tech)))
@@ -50,7 +51,7 @@ const Project = ({ featuredOnly }: IProps) => {
       {/* Section Header */}
       <div className='section-header'>
         <div className='section-badge'>{t('project.badge')}</div>
-        <h2 className='section-title'>{t('project.title')}</h2>
+        <Heading className='section-title'>{t('project.title')}</Heading>
         <p className='section-subtitle'>{t('project.description')}</p>
       </div>
 
@@ -106,6 +107,7 @@ const Project = ({ featuredOnly }: IProps) => {
               currentLanguage={currentLanguage}
               activeTag={tech}
               onTagClick={featuredOnly ? undefined : toggleTech}
+              titleAs={featuredOnly ? 'h3' : 'h2'}
             />
           ))}
         </Row>

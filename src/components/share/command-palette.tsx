@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Modal } from 'react-bootstrap'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FaSearch } from 'react-icons/fa'
 import { APP_DATA, CV_LINK, PROJECTS } from '@/helpers/data'
 import { matches } from '@/helpers/search'
 import openInNewTab from '@/helpers/openTab'
 import { useCurrentApp } from '@/components/context/app.context'
+import { toLang } from '@/helpers/seo'
 
 type TGroup = 'page' | 'project' | 'action'
 interface IPaletteItem {
@@ -23,6 +24,7 @@ const GROUPS: TGroup[] = ['page', 'project', 'action']
 const CommandPalette = ({ show, onHide }: { show: boolean; onHide: () => void }) => {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
   const { theme, setTheme } = useCurrentApp()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -61,18 +63,17 @@ const CommandPalette = ({ show, onHide }: { show: boolean; onHide: () => void })
         group: 'action',
         label: t('palette.toggleTheme'),
         keywords: ['theme', 'dark', 'light', 'giao dien', 'toi', 'sang'],
-        run: () => {
-          const next = theme === 'light' ? 'dark' : 'light'
-          localStorage.setItem('theme', next)
-          setTheme(next)
-        }
+        run: () => setTheme(theme === 'light' ? 'dark' : 'light')
       },
       {
         id: 'lang',
         group: 'action',
         label: t('palette.switchLang'),
         keywords: ['language', 'ngon ngu', 'english', 'tieng viet'],
-        run: () => i18n.changeLanguage(i18n.language === 'vi' ? 'en' : 'vi')
+        run: () =>
+          window.location.assign(
+            toLang(location.pathname, i18n.language === 'vi' ? 'en' : 'vi') + location.search + location.hash
+          )
       }
     ]
     if (CV_LINK) {
@@ -85,7 +86,7 @@ const CommandPalette = ({ show, onHide }: { show: boolean; onHide: () => void })
       })
     }
     return list
-  }, [t, i18n, navigate, theme, setTheme])
+  }, [t, i18n, navigate, location, theme, setTheme])
 
   const results = useMemo(() => {
     const found = items.filter((it) => matches(query, it.label, it.keywords))

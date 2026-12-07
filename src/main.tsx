@@ -1,50 +1,33 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'styles/global.scss'
-import Layout from '@/layout.tsx'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import HomePage from 'pages/home.tsx'
 import '@/i18n.ts'
 import { AppContextProvider } from 'components/context/app.context'
-import NotFoundPage from './pages/not-found.tsx'
+import { routes } from '@/routes'
+import { langOf } from '@/helpers/seo'
 
-// Home is eager (first paint); other pages load on demand to keep the main bundle small.
-const page = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({
-  Component: (await load()).default
-})
-const lovePage = page(() => import('./pages/love.tsx'))
+// The address decides the language; basename makes every Link and navigate() stay under /en.
+const lang = langOf(location.pathname)
+const router = createBrowserRouter(routes(lang), { basename: lang === 'en' ? '/en' : '/' })
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <Layout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: '/project', lazy: page(() => import('pages/project.tsx')) },
-      { path: '/project/:slug', lazy: page(() => import('pages/project.detail.tsx')) },
-      { path: '/about', lazy: page(() => import('./pages/about.tsx')) },
-      { path: '*', element: <NotFoundPage /> }
-    ]
-  },
-  {
-    path: '/love',
-    lazy: lovePage
-  },
-  {
-    path: '/crush',
-    lazy: lovePage
-  },
-  {
-    path: '/to-tinh',
-    lazy: lovePage
-  }
-])
+const el = document.getElementById('root')!
+// A filter link (/project?tech=x) must not show the unfiltered prerendered list: render fresh instead.
+if (document.documentElement.hasAttribute('data-filtered')) {
+  el.textContent = ''
+  document.documentElement.removeAttribute('data-filtered')
+}
 
-createRoot(document.getElementById('root')!).render(
+const app = (
   <StrictMode>
     <AppContextProvider>
       <RouterProvider router={router} />
     </AppContextProvider>
   </StrictMode>
 )
+
+// Prerendered pages are hydrated in place; dev, 404.html and personal pages start empty.
+// firstElementChild, not hasChildNodes(): a comment node would count as a child.
+if (el.firstElementChild) hydrateRoot(el, app)
+else createRoot(el).render(app)

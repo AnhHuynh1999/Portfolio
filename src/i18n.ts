@@ -2,37 +2,22 @@ import i18n from 'i18next'
 import translationEN from '@/locales/en/translation.json'
 import translationVI from '@/locales/vi/translation.json'
 import { initReactI18next } from 'react-i18next'
+import { langOf } from '@/helpers/seo'
 
-const readLang = () => {
-  try {
-    const saved = localStorage.getItem('lang')
-    return saved === 'en' || saved === 'vi' ? saved : 'vi'
-  } catch {
-    return 'vi'
-  }
-}
-
-i18n.on('languageChanged', (lng) => {
-  document.documentElement.lang = lng
-  try {
-    localStorage.setItem('lang', lng)
-  } catch {
-    /* storage blocked: language just won't persist */
-  }
-})
-
+// The address decides the language (`/en/...` = English). The build switches it with changeLanguage.
 i18n.use(initReactI18next).init({
   resources: {
     en: { translation: translationEN },
     vi: { translation: translationVI }
   },
-  lng: readLang(),
+  lng: typeof window === 'undefined' ? 'vi' : langOf(window.location.pathname),
   fallbackLng: 'vi',
   interpolation: {
     escapeValue: false // React already escapes
   }
 })
 
-document.documentElement.lang = i18n.language
+// 404.html serves both languages, so <html lang> is corrected here.
+if (typeof document !== 'undefined') document.documentElement.lang = i18n.language
 
 export default i18n

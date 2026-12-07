@@ -5,17 +5,12 @@ import AppHeader from 'components/layout/app.header'
 import AppFooter from 'components/layout/app.footer'
 import ScrollToTop from 'components/share/scroll-to-top'
 import CommandPalette from 'components/share/command-palette'
-
-// Detail and NotFound pages set their own titles.
-const TITLE_KEYS: Record<string, string> = {
-  '/': 'titles.home',
-  '/project': 'titles.projects',
-  '/about': 'titles.about'
-}
+import { getMeta } from '@/helpers/meta'
+import { toLang, type TLang } from '@/helpers/seo'
 
 const Layout = () => {
   const { pathname } = useLocation()
-  const { t, i18n } = useTranslation()
+  const { i18n } = useTranslation()
   const [paletteOpen, setPaletteOpen] = useState(false)
 
   // Ctrl/⌘+K opens the palette from anywhere, even inside form fields (their text is untouched).
@@ -30,10 +25,15 @@ const Layout = () => {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // Same title and canonical as the prerendered <head>; NotFoundPage sets its own title.
   useEffect(() => {
-    const key = TITLE_KEYS[pathname.replace(/\/+$/, '') || '/']
-    if (key) document.title = t(key)
-  }, [pathname, t, i18n.language])
+    const lang = i18n.language as TLang
+    const meta = getMeta(pathname, lang)
+    if (!meta) return
+    document.title = meta.title
+    const link = document.querySelector<HTMLLinkElement>('link[rel=canonical]')
+    if (link) link.href = new URL(toLang(pathname, lang), link.href).href
+  }, [pathname, i18n.language])
 
   return (
     <div className='position-relative min-vh-100 d-flex flex-column'>

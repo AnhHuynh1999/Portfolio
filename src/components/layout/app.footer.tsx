@@ -2,10 +2,13 @@ import { Container, Row, Col } from 'react-bootstrap'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { APP_DATA } from '@/helpers/data'
+import { useClientValue } from '@/helpers/useClientValue'
 import { FaGithub, FaFacebook, FaInstagram, FaTiktok, FaYoutube, FaHeart, FaTelegram } from 'react-icons/fa'
 
 const AppFooter = () => {
   const { t } = useTranslation()
+  // Empty in the prerendered HTML, so a new year never mismatches the build.
+  const year = useClientValue(() => String(new Date().getFullYear()), '')
 
   return (
     <footer className='app-footer-modern'>
@@ -97,9 +100,8 @@ const AppFooter = () => {
         <div className='section-divider my-4'></div>
 
         <div className='text-center text-muted' style={{ fontSize: '0.85rem' }}>
-          {t('footer.rights')} &copy; {new Date().getFullYear()}{' '}
-          <strong className='text-primary'>{APP_DATA.NAME}</strong>. {t('footer.madeWith')}{' '}
-          <FaHeart className='pulse-heart mx-1' /> {t('footer.inVietnam')}.
+          {t('footer.rights')} &copy; {year} <strong className='text-primary'>{APP_DATA.NAME}</strong>.{' '}
+          {t('footer.madeWith')} <FaHeart className='pulse-heart mx-1' /> {t('footer.inVietnam')}.
         </div>
       </Container>
     </footer>

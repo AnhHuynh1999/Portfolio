@@ -5,13 +5,13 @@ import avatar from 'assets/svg/avatar.svg'
 import { STATS_DATA, APP_DATA } from '@/helpers/data'
 import { FaGamepad, FaFutbol, FaPlane, FaCode } from 'react-icons/fa'
 import './introduction.scss'
+import { useReducedMotion } from '@/helpers/useClientValue'
 
 type TLanguage = 'vi' | 'en'
 
-const reducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
 const Introduction = () => {
   const { t, i18n } = useTranslation()
+  const reducedMotion = useReducedMotion()
   const currentLanguage = (i18n.resolvedLanguage || 'vi') as TLanguage
 
   return (

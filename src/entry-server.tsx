@@ -1,0 +1,132 @@
+// Build only (vite build --ssr → dist-ssr/, run by scripts/prerender.mjs). Never loaded in the browser.
+import { renderToString } from 'react-dom/server'
+import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router-dom'
+import i18n from '@/i18n'
+import { AppContextProvider } from 'components/context/app.context'
+import { routes } from '@/routes'
+import { getMeta, type IMeta } from '@/helpers/meta'
+import { toLang, type TLang } from '@/helpers/seo'
+import { APP_DATA, PROJECTS } from '@/helpers/data'
+import avatar from 'assets/svg/avatar.svg'
+
+export { toLang }
+
+// Every public page, language-free. Slugs must be unique or two pages would share an address.
+export const PUBLIC_PATHS = ['/', '/project', '/about', ...PROJECTS.map((p) => `/project/${p.slug}`)]
+
+// Proper names that stay Vietnamese on English pages (FR-019 check).
+export const NAMES_KEPT = ['Bảo Anh', 'Tiếng Việt', ...PROJECTS.map((p) => p.title.split(' - ')[0])]
+
+export const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+const tag = (attr: 'name' | 'property', key: string, value: string) => `<meta ${attr}="${key}" content="${esc(value)}">`
+
+// `<` escaped so page text can never close the script tag.
+const ld = (data: object) =>
+  `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>`
+
+const social = (meta: IMeta, site: string, lang: TLang) => [
+  tag('property', 'og:type', 'website'),
+  tag('property', 'og:site_name', APP_DATA.NAME),
+  tag('property', 'og:locale', lang === 'en' ? 'en_US' : 'vi_VN'),
+  tag('property', 'og:title', meta.title),
+  tag('property', 'og:description', meta.description),
+  tag('property', 'og:image', `${site}/og.png`),
+  tag('property', 'og:image:width', '1200'),
+  tag('property', 'og:image:height', '630'),
+  tag('name', 'twitter:card', 'summary_large_image')
+]
+
+// No email or phone: they would only feed spam lists.
+const person = (site: string) => ({
+  '@type': 'Person',
+  '@id': `${site}/#person`,
+  name: APP_DATA.NAME,
+  jobTitle: APP_DATA.ROLE,
+  url: `${site}/`,
+  image: site + avatar,
+  sameAs: [
+    APP_DATA.GITHUB_URL,
+    APP_DATA.FACEBOOK_URL,
+    APP_DATA.INSTAGRAM_URL,
+    APP_DATA.YOUTUBE_URL,
+    APP_DATA.TIKTOK_URL,
+    APP_DATA.TELEGRAM_URL
+  ]
+})
+
+const structured = (path: string, lang: TLang, site: string, url: string) => {
+  const me = person(site)
+  if (path === '/') return { '@graph': [{ '@type': 'WebSite', name: APP_DATA.NAME, url, inLanguage: lang }, me] }
+  if (path === '/about') return { '@type': 'ProfilePage', url, inLanguage: lang, mainEntity: me }
+  const project = PROJECTS.find((p) => `/project/${p.slug}` === path)
+  if (!project) return null // the projects list has none
+
+  const sameAs = [project.demoLink, project.privateSource ? undefined : project.githubLink].filter(Boolean)
+  const crumbs = [
+    [i18n.t('appHeader.home'), `${site}${toLang('/', lang)}`],
+    [i18n.t('appHeader.project'), `${site}${toLang('/project', lang)}`],
+    [project.title, url]
+  ]
+  return {
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.description[lang] || project.description.vi,
+        keywords: project.tags.join(', '),
+        author: { '@type': 'Person', '@id': me['@id'], name: me.name, url: me.url },
+        url,
+        inLanguage: lang,
+        ...(sameAs.length ? { sameAs } : {})
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
+      }
+    ]
+  }
+}
+
+export async function render(path: string, lang: TLang, site: string) {
+  const meta = getMeta(path, lang)
+  if (!meta) throw new Error(`No title or description for ${path}`)
+
+  await i18n.changeLanguage(lang)
+  const { query, dataRoutes } = createStaticHandler(routes(lang), { basename: lang === 'en' ? '/en' : '/' })
+  const ctx = await query(new Request(site + toLang(path, lang)))
+  if (ctx instanceof Response) throw new Error(`${path} answered with a redirect`)
+
+  const app = renderToString(
+    <AppContextProvider>
+      <StaticRouterProvider router={createStaticRouter(dataRoutes, ctx)} context={ctx} hydrate={false} />
+    </AppContextProvider>
+  )
+
+  const url = site + toLang(path, lang)
+  const data = structured(path, lang, site, url)
+  const head = [
+    `<title>${esc(meta.title)}</title>`,
+    `<meta name="description" content="${esc(meta.description)}">`,
+    `<link rel="canonical" href="${esc(url)}">`,
+    `<link rel="alternate" hreflang="vi" href="${esc(site + toLang(path, 'vi'))}">`,
+    `<link rel="alternate" hreflang="en" href="${esc(site + toLang(path, 'en'))}">`,
+    `<link rel="alternate" hreflang="x-default" href="${esc(site + toLang(path, 'vi'))}">`,
+    ...social(meta, site, lang),
+    tag('property', 'og:url', url),
+    ...(data ? [ld(data)] : [])
+  ]
+  return { app, meta, head: head.join('\n    ') }
+}
+
+// 404.html and the personal pages: an empty app shell that search engines must not index.
+export function shellHead(site: string) {
+  const meta = getMeta('/', 'vi')!
+  return [
+    `<title>${esc(meta.title)}</title>`,
+    `<meta name="description" content="${esc(meta.description)}">`,
+    '<meta name="robots" content="noindex">',
+    ...social(meta, site, 'vi')
+  ].join('\n    ')
+}

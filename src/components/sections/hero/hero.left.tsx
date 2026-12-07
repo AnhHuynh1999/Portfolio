@@ -6,8 +6,7 @@ import Socialmedia from '@/components/sections/socialMedia'
 import openInNewTab from '@/helpers/openTab'
 import { CV_LINK, APP_DATA } from '@/helpers/data'
 import { Link } from 'react-router-dom'
-
-const reducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+import { useReducedMotion } from '@/helpers/useClientValue'
 
 interface IProps {
   scrollToExperienceSection?: () => void
@@ -15,6 +14,7 @@ interface IProps {
 
 const HeroLeft = (props: IProps) => {
   const { t, i18n } = useTranslation()
+  const reducedMotion = useReducedMotion()
 
   const roles =
     i18n.resolvedLanguage === 'vi'

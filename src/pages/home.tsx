@@ -10,9 +10,11 @@ import GithubActivity from '@/components/sections/github'
 import Testimonial from '@/components/sections/testimonial'
 import { TESTIMONIALS } from '@/helpers/data'
 import { useRef } from 'react'
+import { useHydrated } from '@/helpers/useClientValue'
 
 const HomePage = () => {
   const expRef = useRef<HTMLElement>(null)
+  const hydrated = useHydrated()
 
   const scrollToExperienceSection = () => {
     expRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -72,14 +74,18 @@ const HomePage = () => {
 
       <div className='section-divider'></div>
 
-      {/* 6. Live GitHub activity */}
-      <section className='py-4'>
-        <Container>
-          <GithubActivity />
-        </Container>
-      </section>
+      {/* 6. Live GitHub activity — browser only, so live data never lands in the indexed HTML */}
+      {hydrated && (
+        <>
+          <section className='py-4'>
+            <Container>
+              <GithubActivity />
+            </Container>
+          </section>
 
-      <div className='section-divider'></div>
+          <div className='section-divider'></div>
+        </>
+      )}
 
       {/* 7. Testimonials (hidden when there are none) */}
       {TESTIMONIALS.length > 0 && (

@@ -1,5 +1,6 @@
 import { ComponentType, useEffect, useRef, useState } from 'react'
 import type { LottieComponentProps } from 'lottie-react'
+import { useReducedMotion } from '@/helpers/useClientValue'
 
 type TLoader = () => Promise<{ default: unknown }>
 
@@ -28,7 +29,7 @@ const AnimitionLottie = ({ load, width = '95%' }: { load: TLoader; width?: strin
     }
   }, [load])
 
-  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const still = useReducedMotion()
   return (
     <div ref={ref} style={{ width, margin: '0 auto', aspectRatio: '1 / 1' }} aria-hidden>
       {player && <player.Lottie animationData={player.data} loop={!still} autoplay={!still} />}

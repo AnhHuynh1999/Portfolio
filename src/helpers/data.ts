@@ -683,7 +683,7 @@ export const APP_DATA = {
   LOCATION: 'Dong Thap / Ho Chi Minh City, Vietnam',
   YOUTUBE_URL: 'https://www.youtube.com/@anhhuynh1153',
   TIKTOK_URL: 'https://www.tiktok.com/@anhhuynh101199',
-  INSTAGRAM_URL: 'https://www.instagram.com/anhhuynhhhhhh/?next=%2F',
+  INSTAGRAM_URL: 'https://www.instagram.com/anhhuynhhhhhh/',
   FACEBOOK_URL: 'https://www.facebook.com/anhhuynh1011/',
   GITHUB_URL: 'https://github.com/AnhHuynh1999',
   TELEGRAM_URL: 'https://t.me/anhhuynh1999'

@@ -20,15 +20,15 @@ const About = () => {
       <section className='mb-5 pb-md-4'>
         <div className='section-header'>
           <div className='section-badge'>{t('about.badge')}</div>
-          <h2 className='section-title'>{t('about.title')}</h2>
+          <h1 className='section-title'>{t('about.title')}</h1>
         </div>
 
         <Row className='align-items-center gy-5'>
           <Col lg={7} xs={12}>
             <div className='glass-card p-4 p-md-5'>
-              <h3 className='fw-bold mb-3' style={{ fontSize: '1.4rem' }}>
+              <h2 className='fw-bold mb-3' style={{ fontSize: '1.4rem' }}>
                 <span className='gradient-text'>{APP_DATA.NAME}</span> &bull; {APP_DATA.ROLE}
-              </h3>
+              </h2>
               <p className='intro-lead-text mb-3'>{t('about.description1')}</p>
               <p>{t('about.description2')}</p>
               <p>{t('about.description3')}</p>
@@ -79,7 +79,7 @@ const About = () => {
 
                   <div className='timeline-content'>
                     <div className='timeline-header'>
-                      <h4 className='timeline-title'>{edu.title[currentLanguage]}</h4>
+                      <h3 className='timeline-title'>{edu.title[currentLanguage]}</h3>
                       <span className='timeline-duration'>{edu.duration[currentLanguage]}</span>
                     </div>
 
@@ -99,11 +99,8 @@ const About = () => {
         <div className='glass-card p-4 p-md-5'>
           <Row className='align-items-center gy-4'>
             <Col lg={7} xs={12}>
-              <h3 className='fw-bold mb-2'>{t('about.findmeon')}</h3>
-              <p className='text-secondary mb-4'>
-                Kết nối với tôi qua các nền tảng mạng xã hội hoặc dự án nguồn mở để trao đổi công việc và ý tưởng công
-                nghệ.
-              </p>
+              <h2 className='h3 fw-bold mb-2'>{t('about.findmeon')}</h2>
+              <p className='text-secondary mb-4'>{t('about.connect')}</p>
               <Socialmedia />
             </Col>
 

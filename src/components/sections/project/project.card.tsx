@@ -48,12 +48,14 @@ interface IProps extends IProjectItem {
   currentLanguage: 'vi' | 'en'
   activeTag?: string | null
   onTagClick?: (tag: string) => void
+  titleAs?: 'h2' | 'h3'
 }
 
 const ProjectCard = (props: IProps) => {
   const { t } = useTranslation()
   const description = props.description[props.currentLanguage] || props.description.vi
   const detailUrl = `/project/${props.slug}`
+  const Title = props.titleAs ?? 'h3'
 
   return (
     <div className='col-12 col-md-6 col-lg-4 mb-4'>
@@ -67,9 +69,9 @@ const ProjectCard = (props: IProps) => {
 
         {/* Card Body */}
         <div className='project-card-body'>
-          <h3 className='project-title'>
+          <Title className='project-title'>
             <Link to={detailUrl}>{props.title}</Link>
-          </h3>
+          </Title>
           <p className='project-desc'>{description}</p>
 
           {/* Tech Stack Tags — clickable filters on the projects page */}

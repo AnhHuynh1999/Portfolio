@@ -134,7 +134,8 @@
     "quote": "\"Học hỏi không ngừng là chìa khóa để làm chủ công nghệ và tạo ra giá trị khác biệt.\"",
     "education": "Quá trình Học vấn",
     "findmeon": "KẾT NỐI VỚI TÔI",
-    "contact": "Liên hệ trực tiếp"
+    "contact": "Liên hệ trực tiếp",
+    "connect": "Kết nối với tôi qua các nền tảng mạng xã hội hoặc dự án nguồn mở để trao đổi công việc và ý tưởng công nghệ."
   },
   "footer": {
     "rights": "Bản quyền thuộc về",
@@ -154,6 +155,11 @@
     "projects": "Dự án — Bảo Anh",
     "about": "Giới thiệu — Bảo Anh",
     "notFound": "Không tìm thấy trang"
+  },
+  "seo": {
+    "home": "Bảo Anh — Fullstack Developer. Portfolio các dự án React, TypeScript, Node.js, NestJS và ứng dụng web hiện đại.",
+    "projects": "Các dự án thực tế: ứng dụng web, API và mobile do Bảo Anh thiết kế và lập trình.",
+    "about": "Bảo Anh — Kỹ sư phần mềm Fullstack, hơn 4 năm kinh nghiệm với React, Node.js và NestJS."
   },
   "palette": {
     "open": "Tìm kiếm nhanh",

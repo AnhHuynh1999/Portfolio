@@ -1,24 +1,24 @@
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap'
 import viFlag from 'assets/svg/language/vi.svg'
 import enFlag from 'assets/svg/language/en.svg'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { MdNightlight, MdOutlineLightMode } from 'react-icons/md'
 import { FaPaperPlane, FaSearch } from 'react-icons/fa'
 import { useCurrentApp } from '../context/app.context'
 import { useTranslation } from 'react-i18next'
 import logo from 'assets/logo.png'
+import { toLang } from '@/helpers/seo'
 
 type ThemeContextType = 'light' | 'dark'
 
 const AppHeader = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
   const { theme, setTheme } = useCurrentApp()
   const { t, i18n } = useTranslation()
+  // Inside the router `pathname` has no /en prefix; plain links reload in the other language (FR-017).
+  const { pathname, search, hash } = useLocation()
 
-  const handleMode = (mode: ThemeContextType) => {
-    localStorage.setItem('theme', mode)
-    document.documentElement.setAttribute('data-bs-theme', mode)
-    setTheme(mode)
-  }
+  // setTheme saves the choice and updates <html data-bs-theme>.
+  const handleMode = (mode: ThemeContextType) => setTheme(mode)
 
   const renderFlag = (language: string) => {
     return (
@@ -37,7 +37,7 @@ const AppHeader = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
 
   return (
     <header className='navbar-floating-wrapper'>
-      <Navbar expand='lg' data-bs-theme={theme} className='navbar-glass-island'>
+      <Navbar expand='lg' className='navbar-glass-island'>
         <Container fluid className='px-0'>
           <Link className='navbar-brand-logo' to='/'>
             <img src={logo} alt='Bao Anh Logo' />
@@ -85,21 +85,24 @@ const AppHeader = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
                 className='language-dropdown'
                 title={renderFlag(i18n.resolvedLanguage || 'vi')}
                 id='language-nav-dropdown'
+                renderMenuOnMount
               >
-                <div
-                  onClick={() => i18n.changeLanguage('vi')}
+                <a
+                  href={toLang(pathname, 'vi') + search + hash}
+                  hrefLang='vi'
                   className={`dropdown-item ${i18n.resolvedLanguage === 'vi' ? 'lang-item-active' : ''}`}
                 >
                   <img style={{ height: 18, width: 18, borderRadius: '50%' }} src={viFlag} alt='Tiếng Việt' />
                   <span>Tiếng Việt</span>
-                </div>
-                <div
-                  onClick={() => i18n.changeLanguage('en')}
+                </a>
+                <a
+                  href={toLang(pathname, 'en') + search + hash}
+                  hrefLang='en'
                   className={`dropdown-item ${i18n.resolvedLanguage === 'en' ? 'lang-item-active' : ''}`}
                 >
                   <img style={{ height: 18, width: 18, borderRadius: '50%' }} src={enFlag} alt='English' />
                   <span>English</span>
-                </div>
+                </a>
               </NavDropdown>
 
               {/* Contact CTA */}

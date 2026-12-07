@@ -51,6 +51,24 @@ Visit `http://localhost:5173/` in your browser.
 npm run build
 ```
 
+The build runs four steps: type check → browser build (`dist/`) → server build (`dist-ssr/`) → `scripts/prerender.mjs`, which writes ready-made HTML for every page in Vietnamese and English (`/en/...`), plus `sitemap.xml`, `robots.txt` and `404.html`. It fails if a page breaks an SEO rule (title, description, one `<h1>`, canonical, language links, Vietnamese left on English pages), so a bad build never replaces the live site.
+
+Optional settings (Vercel → Settings → Environment Variables):
+
+| Name | Purpose |
+| --- | --- |
+| `SITE_URL` | Public address used in canonical links, the sitemap and structured data. Defaults to `https://portfolio-two-azure-14.vercel.app`. |
+| `GOOGLE_SITE_VERIFICATION` | Google Search Console HTML-tag code (only the `content` value). |
+| `BING_SITE_VERIFICATION` | Bing Webmaster Tools `msvalidate.01` code. |
+
+Check the built site locally, with real 404s:
+
+```bash
+npx serve dist
+```
+
+Search Console setup: see [docs/seo-guide.md](docs/seo-guide.md).
+
 ---
 
 ## 📄 License

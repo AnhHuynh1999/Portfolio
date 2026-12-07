@@ -1,9 +1,9 @@
-import { ReactNode, useEffect } from 'react'
+import { ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Col, Container, Row } from 'react-bootstrap'
 import { useTranslation } from 'react-i18next'
 import { FaArrowLeft } from 'react-icons/fa'
-import { APP_DATA, PROJECTS } from '@/helpers/data'
+import { PROJECTS } from '@/helpers/data'
 import { ProjectImage, ProjectLinks } from '@/components/sections/project/project.card'
 import NotFoundPage from '@/pages/not-found'
 
@@ -23,16 +23,6 @@ const ProjectDetailPage = () => {
   const location = useLocation()
   const lang = (i18n.resolvedLanguage || 'vi') as TLanguage
   const project = PROJECTS.find((p) => p.slug === slug)
-
-  // Per-project page title (FR-002).
-  useEffect(() => {
-    if (!project) return
-    const previous = document.title
-    document.title = `${project.title} | ${APP_DATA.NAME}`
-    return () => {
-      document.title = previous
-    }
-  }, [project])
 
   // Came from inside the site → real Back (keeps filters + scroll, FR-003); opened directly → list.
   const goBack = () => (location.key !== 'default' ? navigate(-1) : navigate('/project'))
