@@ -116,10 +116,10 @@ const AppHeader = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
                 </a>
               </NavDropdown>
 
-              {/* Contact CTA */}
+              {/* Contact CTA: the form lives on Home, so link there from every page (same page = just a scroll). */}
               <a
-                href='#contact-section'
-                className='btn-glow-primary d-none d-sm-inline-flex'
+                href={toLang('/', i18n.resolvedLanguage === 'en' ? 'en' : 'vi') + '#contact-section'}
+                className='btn-glow-primary'
                 style={{ padding: '0.45rem 1.15rem', fontSize: '0.85rem' }}
               >
                 <FaPaperPlane size={13} />

@@ -72,7 +72,9 @@ const HeroRight = () => {
           <code>
             <div className='code-line'>
               <span className='line-num'>01</span>
-              <span className='syn-keyword'>const</span> <span className='syn-var'>developer</span> = {'{'}
+              {/* .code-line is flex, which drops a whitespace-only gap between spans: keep the space inside. */}
+              <span className='syn-keyword'>const </span>
+              <span className='syn-var'>developer</span> = {'{'}
             </div>
             <div className='code-line'>
               <span className='line-num'>02</span>

@@ -4,9 +4,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const SITE = (process.env.SITE_URL || 'https://portfolio-two-azure-14.vercel.app').replace(/\/+$/, '')
+const SITE = (process.env.SITE_URL || 'https://www.baoanhit.io.vn').replace(/\/+$/, '')
 const dist = path.resolve('dist')
-const { render, shellHead, esc, PUBLIC_PATHS, NAMES_KEPT, toLang } = await import(
+const { render, shellHead, esc, alternates, PUBLIC_PATHS, NAMES_KEPT, toLang } = await import(
   pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href
 )
 
@@ -67,11 +67,17 @@ const shell = fill(shellHead(SITE), '', 'vi')
 write(path.join(dist, '404.html'), shell)
 for (const hidden of ['/love', '/crush', '/to-tinh']) write(fileOf(hidden), shell)
 
-const locs = pages.map((p) => SITE + p.address)
+const urlTag = (p) =>
+  `  <url><loc>${SITE + p.address}</loc>` +
+  alternates(p.path)
+    .map(([hl, to]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${SITE + to}"/>`)
+    .join('') +
+  '</url>'
 fs.writeFileSync(
   path.join(dist, 'sitemap.xml'),
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    locs.map((loc) => `  <url><loc>${loc}</loc></url>`).join('\n') +
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    pages.map(urlTag).join('\n') +
     '\n</urlset>\n'
 )
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)

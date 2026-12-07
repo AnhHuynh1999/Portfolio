@@ -35,12 +35,12 @@ const HeroLeft = (props: IProps) => {
 
       {/* Main Greeting & Name */}
       <div className='hero-greeting'>
-        <h3 className='hero-greeting-sub'>
+        <p className='hero-greeting-sub'>
           {t('heroSection.hi')}{' '}
           <span className='wave-emoji' role='img' aria-label='wave'>
             👋
           </span>
-        </h3>
+        </p>
         <h1 className='hero-name-title'>
           <span className='gradient-text'>{APP_DATA.NAME}</span>
         </h1>

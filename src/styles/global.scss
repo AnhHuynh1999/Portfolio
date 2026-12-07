@@ -468,6 +468,11 @@ pre {
   padding: 0.5rem 1.5rem !important;
   box-shadow: var(--shadow-md);
   transition: all 0.3s ease;
+
+  // Opened on mobile the island grows tall, and a pill radius would turn it into an oval that cuts off its last row.
+  &:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
+    border-radius: 1.5rem;
+  }
 }
 
 .navbar-brand-logo {
@@ -1220,6 +1225,11 @@ pre {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+// Screenshots come in any ratio; show the whole one instead of cropping it to 16:9.
+.project-detail-hero img {
+  object-fit: contain;
 }
 
 .project-detail-section {

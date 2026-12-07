@@ -57,7 +57,7 @@ Optional settings (Vercel → Settings → Environment Variables):
 
 | Name | Purpose |
 | --- | --- |
-| `SITE_URL` | Public address used in canonical links, the sitemap and structured data. Defaults to `https://portfolio-two-azure-14.vercel.app`. |
+| `SITE_URL` | Public address used in canonical links, the sitemap and structured data. Defaults to `https://www.baoanhit.io.vn`; the old `vercel.app` address redirects there (`vercel.json`). |
 | `GOOGLE_SITE_VERIFICATION` | Google Search Console HTML-tag code (only the `content` value). |
 | `BING_SITE_VERIFICATION` | Bing Webmaster Tools `msvalidate.01` code. |
 

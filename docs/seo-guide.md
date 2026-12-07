@@ -2,12 +2,12 @@
 
 Trang web tự tạo sẵn HTML cho 32 trang (tiếng Việt và tiếng Anh), kèm `sitemap.xml` và `robots.txt`, mỗi lần build. Phần còn lại cần làm bằng tay một lần: chứng minh bạn là chủ trang với Google và Bing, rồi gửi sitemap.
 
-Địa chỉ dùng bên dưới là `SITE_URL`, hiện là `https://portfolio-two-azure-14.vercel.app`.
+Địa chỉ dùng bên dưới là `SITE_URL`, hiện là `https://www.baoanhit.io.vn`. `baoanhit.io.vn` (không www) và địa chỉ cũ `portfolio-two-azure-14.vercel.app` đều chuyển hướng 301 về đó.
 
 ## 1. Google Search Console
 
-1. Vào https://search.google.com/search-console, chọn **Add property** → **URL prefix**, dán `SITE_URL` (có `https://`).
-   - Đừng chọn **Domain**: kiểu đó cần sửa DNS, mà địa chỉ `vercel.app` không cho bạn sửa DNS.
+1. Cách gọn nhất là property **Domain** (gồm cả www, không www, http và https): vào https://search.google.com/search-console → **Add property** → **Domain** → nhập `baoanhit.io.vn`. Google đưa một bản ghi TXT: vào Cloudflare → **DNS** → **Add record**, Type `TXT`, Name `@`, dán nội dung → **Save**, rồi quay lại bấm **Verify** (có thể phải chờ vài phút), sau đó làm tiếp bước 6.
+   - Nếu không muốn sửa DNS, chọn **URL prefix**, dán `SITE_URL` (có `https://`) và làm bước 2 đến 6.
 2. Ở bước xác minh, chọn **HTML tag**. Google đưa một dòng như:
    `<meta name="google-site-verification" content="AbC123..." />`
    Chỉ copy phần trong `content`, ví dụ `AbC123...`.
@@ -31,7 +31,7 @@ Nếu muốn xác minh riêng:
 
 ## 3. Về sau
 
-- **Đổi sang tên miền riêng**: đặt biến `SITE_URL` trên Vercel thành địa chỉ mới (ví dụ `https://baoanh.dev`), redeploy, rồi thêm property mới trong Search Console và gửi lại sitemap. Mọi canonical, hreflang, sitemap và dữ liệu có cấu trúc đều đi theo `SITE_URL`.
+- **Nếu đổi tên miền lần nữa**: sửa `SITE_URL` (mặc định trong `scripts/prerender.mjs`, hoặc biến trên Vercel) và địa chỉ đích trong `vercel.json`, redeploy, rồi thêm property mới trong Search Console và gửi lại sitemap. Mọi canonical, hreflang, sitemap và dữ liệu có cấu trúc đều đi theo `SITE_URL`.
 - **Sau vài ngày**: xem báo cáo **Pages** (Indexing) trong Search Console. Trang nào bị "Excluded" thì bấm vào để xem lý do.
 - **Kiểm tra một trang**: dán địa chỉ vào ô **URL inspection** ở trên cùng, bấm **Test live URL** để xem Google thấy gì.
 - **Dữ liệu có cấu trúc**: https://search.google.com/test/rich-results với địa chỉ trang chủ, About hoặc một trang dự án.

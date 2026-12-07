@@ -35,7 +35,7 @@ const Experience = () => {
             >
               <AnimitionLottie load={experienceJSON} width='90%' />
               <div className='mt-3'>
-                <h5 className='mb-1 fw-bold text-primary'>{t('experience.title')}</h5>
+                <p className='h5 mb-1 fw-bold text-primary'>{t('experience.title')}</p>
                 <p className='text-muted small mb-0'>{t('experience.subtitle')}</p>
               </div>
             </div>

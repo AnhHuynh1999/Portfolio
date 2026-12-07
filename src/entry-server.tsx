@@ -17,6 +17,14 @@ export const PUBLIC_PATHS = ['/', '/project', '/about', ...PROJECTS.map((p) => `
 // Proper names that stay Vietnamese on English pages (FR-019 check).
 export const NAMES_KEPT = ['Bảo Anh', 'Tiếng Việt', ...PROJECTS.map((p) => p.title.split(' - ')[0])]
 
+// The same vi/en/x-default trio goes in each page's head and in the site map.
+export const alternates = (path: string) =>
+  [
+    ['vi', toLang(path, 'vi')],
+    ['en', toLang(path, 'en')],
+    ['x-default', toLang(path, 'vi')]
+  ] as const
+
 export const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -58,8 +66,28 @@ const person = (site: string) => ({
 
 const structured = (path: string, lang: TLang, site: string, url: string) => {
   const me = person(site)
-  if (path === '/') return { '@graph': [{ '@type': 'WebSite', name: APP_DATA.NAME, url, inLanguage: lang }, me] }
-  if (path === '/about') return { '@type': 'ProfilePage', url, inLanguage: lang, mainEntity: me }
+  const websiteId = `${site}/#website`
+  if (path === '/') {
+    const website = {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: APP_DATA.NAME,
+      url: `${site}/`,
+      inLanguage: ['vi', 'en'],
+      publisher: { '@id': me['@id'] }
+    }
+    return { '@graph': [website, me] }
+  }
+  if (path === '/about') {
+    return {
+      '@type': 'ProfilePage',
+      '@id': `${url}#webpage`,
+      url,
+      inLanguage: lang,
+      isPartOf: { '@id': websiteId },
+      mainEntity: me
+    }
+  }
   const project = PROJECTS.find((p) => `/project/${p.slug}` === path)
   if (!project) return null // the projects list has none
 
@@ -73,16 +101,19 @@ const structured = (path: string, lang: TLang, site: string, url: string) => {
     '@graph': [
       {
         '@type': 'CreativeWork',
+        '@id': `${url}#work`,
         name: project.title,
         description: project.description[lang] || project.description.vi,
         keywords: project.tags.join(', '),
-        author: { '@type': 'Person', '@id': me['@id'], name: me.name, url: me.url },
+        author: me,
         url,
+        mainEntityOfPage: url,
         inLanguage: lang,
         ...(sameAs.length ? { sameAs } : {})
       },
       {
         '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
         itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
       }
     ]
@@ -110,9 +141,7 @@ export async function render(path: string, lang: TLang, site: string) {
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}">`,
     `<link rel="canonical" href="${esc(url)}">`,
-    `<link rel="alternate" hreflang="vi" href="${esc(site + toLang(path, 'vi'))}">`,
-    `<link rel="alternate" hreflang="en" href="${esc(site + toLang(path, 'en'))}">`,
-    `<link rel="alternate" hreflang="x-default" href="${esc(site + toLang(path, 'vi'))}">`,
+    ...alternates(path).map(([hl, to]) => `<link rel="alternate" hreflang="${hl}" href="${esc(site + to)}">`),
     ...social(meta, site, lang),
     tag('property', 'og:url', url),
     ...(data ? [ld(data)] : [])
