@@ -310,7 +310,7 @@ Covers SSR-safe components, shared routes, language from the address, `basename`
     - confirm the hero's "experience" button still lands on the Experience section.
   - **Record**: write the numbers under a status note below
 - [X] T051 Run quickstart checks 1–12 locally in both languages and both themes, and fix any regression (FR-014)
-- [ ] T052 Publish, then check production:
+- [X] T052 Publish, then check production:
   - commit and push only when the owner asks, and never commit `.impeccable/`;
   - after Vercel deploys, run quickstart checks 13–18;
   - if check 9 or 13 fails on production, use Instant Rollback in Vercel, then fix;
@@ -322,7 +322,14 @@ Covers SSR-safe components, shared routes, language from the address, `basename`
 - T046: logo and favicon are now a 192×192 PNG of 35 KB (was a 1024×1024 JPEG of 370 KB).
 - T050: local Lighthouse, mobile with devtools throttling, 3 runs: LCP 1886 / 2253 / 2368 ms, **median 2.25 s ≤ 2.5 s**. The fallback was not needed. Score 71–78, TBT 0.9–1.3 s (the app script); CLS 0.002. The LCP element is the hero text.
 - T051: checks 1–12 pass. Check 4 was run on `/en` and `/en/project/chia-tien` with scripts blocked; the Vietnamese pages use the same components, and the build checks their main text. Checks 5–11 pass in both languages and both themes, with reduced motion on and off, and with no console errors.
-- T052: waiting for the owner to ask for the commit and push.
+- T052: pushed (3783f30, d5e0002); live about 40 s later. Production checks:
+  - 13: 32 × 200 with matching canonical, 16 of 16 language pairs; `/abc`, `/project/abc`, `/en/abc` and `/en/love` answer 404 with noindex; `/love`, `/crush` and `/to-tinh` answer 200 with noindex; robots.txt lists the site map. No rollback needed.
+  - 14: the deployment's unique URL answers 302 to the Vercel login, with `X-Robots-Tag: noindex`.
+  - 15: validator.schema.org shows 0 errors and 0 warnings on 8 pages (Home, About and projects, in both languages).
+  - 16: `/en/project/chia-tien` has English `og:*` tags; `og.png` is 1200×630 and answers 200.
+  - 17: Lighthouse mobile gives SEO 100 on all 8 pages and Accessibility 95–96. The only finding is the existing color-contrast one.
+  - 18: production LCP is 1803 / 2155 / 2385 ms, **median 2.16 s ≤ 2.5 s** (it was 4.5 s in feature 003).
+  - 19–20: the owner follows `docs/seo-guide.md`; indexing is tracked for 30 days.
 
 ---
 
