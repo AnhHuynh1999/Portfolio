@@ -60,7 +60,8 @@ const ProjectCard = (props: IProps) => {
 
   return (
     <div className='col-12 col-md-6 col-lg-4 mb-4'>
-      <article className='project-modern-card'>
+      {/* Not <article>: text extractors would take the cards as the page's main content and drop the bio. */}
+      <div className='project-modern-card'>
         {/* Project Thumbnail Image */}
         <div className='project-img-wrapper'>
           <ProjectImage src={props.imgPath} alt={props.title} />
@@ -109,7 +110,7 @@ const ProjectCard = (props: IProps) => {
             <ProjectLinks project={props} />
           </div>
         </div>
-      </article>
+      </div>
     </div>
   )
 }

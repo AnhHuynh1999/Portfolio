@@ -57,7 +57,7 @@ Cần làm xong `docs/seo-guide.md` (xác minh site, gửi sitemap) trước.
 
 **Còn thiếu trên site** (khi có thì thêm, build sẽ kiểm tra):
 
-- CV: đặt `public/cv/Huynh-Bao-Anh-CV-vi.pdf` và `public/cv/Huynh-Bao-Anh-CV-en.pdf`, rồi điền đường dẫn vào `JOB.CV` trong `src/helpers/data.ts`. Thiếu một bản thì site đưa bản còn lại.
+- CV: đặt `public/cv/Huynh-Bao-Anh-CV-vi.pdf` và `public/cv/Huynh-Bao-Anh-CV-en.pdf`, rồi điền đường dẫn vào `JOB.CV` trong `src/helpers/data.ts`. Thiếu một bản thì site đưa bản còn lại. Có CV rồi thì thêm lại "tải CV" / "get the CV" vào `job.seoHome` (đã bỏ ra vì chưa có file).
 - Giờ làm trùng với team và trình độ tiếng Anh: điền `job.hours` và `job.langs` trong hai file `translation.json`. Để trống thì dòng đó không hiện.
 
 **Khi đã có việc**:

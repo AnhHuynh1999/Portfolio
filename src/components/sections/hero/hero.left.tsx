@@ -42,7 +42,7 @@ const HeroLeft = (props: IProps) => {
           </span>
         </p>
         <h1 className='hero-name-title'>
-          <span className='gradient-text'>{APP_DATA.NAME}</span>
+          <span className='gradient-text'>{APP_DATA.FULL_NAME}</span>
         </h1>
       </div>
 
