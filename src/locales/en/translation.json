@@ -9,7 +9,6 @@
     "contactMe": "Let's Talk"
   },
   "heroSection": {
-    "available": "Available for new opportunities",
     "hi": "Hi there, I'm",
     "im": "I'm",
     "role": "Fullstack Developer",
@@ -195,5 +194,23 @@
     "client": "Client",
     "mentor": "Mentor",
     "profile": "Profile"
+  },
+  "job": {
+    "badge": "Open to remote Fullstack roles · UTC+7",
+    "titleHome": "Huỳnh Bảo Anh — Remote Fullstack Developer (UTC+7)",
+    "titleAbout": "About Huỳnh Bảo Anh — Remote Fullstack Developer",
+    "seoHome": "Huỳnh Bảo Anh — Fullstack Developer in Vietnam (UTC+7), open to remote roles. React, Next.js, Node.js, NestJS. See projects, get the CV.",
+    "seoAbout": "Huỳnh Bảo Anh — Fullstack Developer open to full-time remote or long-term contract roles, UTC+7. React, Next.js, Node.js, NestJS.",
+    "contact": "Hiring a remote Fullstack Developer, or have a project in mind? Send me a message.",
+    "prefsTitle": "Work preferences",
+    "workLabel": "Engagement",
+    "work": "Full-time remote or long-term contract; freelance projects welcome",
+    "zoneLabel": "Time zone",
+    "zone": "UTC+7 (Vietnam)",
+    "hoursLabel": "Team overlap",
+    "hours": "",
+    "langsLabel": "Languages",
+    "langs": "",
+    "cvOther": "Get CV (Vietnamese)"
   }
 }

@@ -1,6 +1,6 @@
 import vi from '@/locales/vi/translation.json'
 import en from '@/locales/en/translation.json'
-import { PROJECTS } from '@/helpers/data'
+import { JOB, PROJECTS } from '@/helpers/data'
 import { clip, type TLang } from '@/helpers/seo'
 
 const TEXT = { vi, en }
@@ -15,7 +15,13 @@ export interface IMeta {
 export const getMeta = (path: string, lang: TLang): IMeta | null => {
   const p = path.replace(/\/+$/, '') || '/'
   const page = PAGES[p as keyof typeof PAGES]
-  if (page) return { title: TEXT[lang].titles[page], description: TEXT[lang].seo[page] }
+  if (page) {
+    // While open to work, Home and About use the job texts (FR-005); otherwise today's texts.
+    const job = JOB.OPEN ? TEXT[lang].job : null
+    if (job && page === 'home') return { title: job.titleHome, description: job.seoHome }
+    if (job && page === 'about') return { title: job.titleAbout, description: job.seoAbout }
+    return { title: TEXT[lang].titles[page], description: TEXT[lang].seo[page] }
+  }
 
   const project = PROJECTS.find((x) => `/project/${x.slug}` === p)
   if (!project) return null

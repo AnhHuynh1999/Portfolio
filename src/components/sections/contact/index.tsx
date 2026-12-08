@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Container, Row, Col } from 'react-bootstrap'
 import { useTranslation } from 'react-i18next'
-import { APP_DATA } from '@/helpers/data'
+import { APP_DATA, JOB } from '@/helpers/data'
 import { validateContact, type ContactError } from '@/helpers/contact'
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle, FaCopy, FaCheck } from 'react-icons/fa'
 import Socialmedia from '@/components/sections/socialMedia'
@@ -90,7 +90,7 @@ const Contact = () => {
         <div className='section-header'>
           <div className='section-badge'>{t('contact.badge')}</div>
           <h2 className='section-title'>{t('contact.title')}</h2>
-          <p className='section-subtitle'>{t('contact.subtitle')}</p>
+          <p className='section-subtitle'>{t(JOB.OPEN ? 'job.contact' : 'contact.subtitle')}</p>
         </div>
 
         <Row className='gy-5 align-items-stretch'>

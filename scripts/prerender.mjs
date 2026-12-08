@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 
 const SITE = (process.env.SITE_URL || 'https://www.baoanhit.io.vn').replace(/\/+$/, '')
 const dist = path.resolve('dist')
-const { render, renderNotFound, shellHead, esc, alternates, PUBLIC_PATHS, NAMES_KEPT, toLang } = await import(
+const { render, renderNotFound, shellHead, esc, alternates, PUBLIC_PATHS, NAMES_KEPT, toLang, JOB, JOB_MARKERS } = await import(
   pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href
 )
 
@@ -135,6 +135,26 @@ const listed = [...fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8').match
 const written = pages.filter((p) => fs.existsSync(fileOf(p.address))).map((p) => SITE + p.address)
 if (listed.length !== written.length || listed.some((loc, i) => loc !== written[i])) {
   problems.push(`sitemap.xml lists ${listed.length} addresses but ${written.length} pages were written (FR-013)`)
+}
+
+// Job signals (specs/005-remote-job-seo/contracts/job-signals-contract.md).
+for (const { path: p, address, app, head, meta, lang } of pages) {
+  if (JOB.OPEN && (p === '/' || p === '/about')) {
+    const named = (s) => /remote/i.test(s) && /fullstack/i.test(s)
+    if (!named(meta.title) || !named(meta.description)) {
+      problems.push(`${address}: search texts must name the role and remote (FR-005)`)
+    }
+    if (!head.includes('"seeks"')) problems.push(`${address}: no job-seeking facts (FR-006)`)
+  }
+  if (JOB.OPEN && p === '/' && !app.includes(JOB_MARKERS[lang === 'vi' ? 0 : 1])) {
+    problems.push(`${address}: no availability badge on the first screen (FR-002)`)
+  }
+  if (!JOB.OPEN && [app, head].some((html) => html.includes('"seeks"') || JOB_MARKERS.some((m) => html.includes(m)))) {
+    problems.push(`${address}: still says open to work (FR-001)`)
+  }
+}
+for (const href of Object.values(JOB.CV)) {
+  if (href && !fs.existsSync(path.join(dist, href))) problems.push(`CV missing: public${href} (FR-008)`)
 }
 
 if (problems.length) {

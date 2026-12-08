@@ -135,8 +135,21 @@ export const EXPERIENCES: IExperienceItem[] = [
   }
 ]
 
-// export const CV_LINK = 'https://drive.google.com/file/d/1GcWrg0EzjCvtzq4ySH6ir882OHTFVUuh/view?usp=sharing'
-export const CV_LINK = ''
+// One switch for every open-to-work message (FR-001). The CV stays available either way.
+export const JOB = {
+  OPEN: true,
+  // '' while that language's PDF is not in public/cv/ (the other language is offered instead).
+  // Owner to add: public/cv/Huynh-Bao-Anh-CV-vi.pdf and public/cv/Huynh-Bao-Anh-CV-en.pdf
+  CV: { vi: '', en: '' } as Record<'vi' | 'en', string>
+}
+
+// The CV in the page's language, else the other language's; null when there is none.
+export const cvFor = (lang: 'vi' | 'en') => {
+  const other = lang === 'vi' ? 'en' : 'vi'
+  if (JOB.CV[lang]) return { href: JOB.CV[lang], lang }
+  if (JOB.CV[other]) return { href: JOB.CV[other], lang: other }
+  return null
+}
 
 export const EDUCATIONS = [
   {

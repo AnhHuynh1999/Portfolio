@@ -41,3 +41,4 @@ Nếu muốn xác minh riêng:
 - Mã xác minh chỉ nằm trên trang chủ tiếng Việt, đúng nơi Google và Bing tìm.
 - Không có biến nào ở trên thì build vẫn chạy bình thường, chỉ không có thẻ xác minh.
 - Các trang riêng (`/love`, `/crush`, `/to-tinh`) và trang 404 có `noindex`, không nằm trong sitemap.
+- Tìm việc remote: xem `docs/remote-job-guide.md` để đồng bộ LinkedIn, GitHub và theo dõi kết quả.

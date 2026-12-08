@@ -3,7 +3,7 @@ import { Modal } from 'react-bootstrap'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FaSearch } from 'react-icons/fa'
-import { APP_DATA, CV_LINK, PROJECTS } from '@/helpers/data'
+import { APP_DATA, PROJECTS, cvFor } from '@/helpers/data'
 import { matches } from '@/helpers/search'
 import openInNewTab from '@/helpers/openTab'
 import { useCurrentApp } from '@/components/context/app.context'
@@ -76,13 +76,14 @@ const CommandPalette = ({ show, onHide }: { show: boolean; onHide: () => void })
           )
       }
     ]
-    if (CV_LINK) {
+    const cv = cvFor(i18n.language === 'en' ? 'en' : 'vi')
+    if (cv) {
       list.push({
         id: 'cv',
         group: 'action',
         label: t('palette.openCv'),
         keywords: ['cv', 'resume'],
-        run: () => openInNewTab(CV_LINK)
+        run: () => openInNewTab(cv.href)
       })
     }
     return list
