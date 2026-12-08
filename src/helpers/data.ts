@@ -112,8 +112,8 @@ export const EXPERIENCES: IExperienceItem[] = [
       en: 'Pyramid Software & Consulting Ltd'
     },
     duration: {
-      vi: '2019 - 2023',
-      en: '2019 - 2023'
+      vi: '2019 - 2023 · Vừa học vừa làm',
+      en: '2019 - 2023 · Part-time while studying'
     },
     location: {
       vi: 'Hồ Chí Minh, Việt Nam',
@@ -190,7 +190,7 @@ export const STATS_DATA = [
   },
   {
     id: 2,
-    number: '15+',
+    number: '13+',
     label: {
       vi: 'Dự án hoàn thành',
       en: 'Projects Completed'
@@ -201,7 +201,7 @@ export const STATS_DATA = [
     number: '100%',
     label: {
       vi: 'Cam kết chất lượng',
-      en: 'Client Satisfaction'
+      en: 'Quality Commitment'
     }
   },
   {
@@ -677,6 +677,7 @@ export const PROJECTS: IProjectItem[] = [
 
 export const APP_DATA = {
   NAME: 'Bảo Anh IT',
+  FULL_NAME: 'Huỳnh Bảo Anh',
   ROLE: 'Fullstack Developer',
   EMAIL: 'huynhbaoanh1011@gmail.com',
   PHONE: '+84 708 405 127',
@@ -686,5 +687,6 @@ export const APP_DATA = {
   INSTAGRAM_URL: 'https://www.instagram.com/anhhuynhhhhhh/',
   FACEBOOK_URL: 'https://www.facebook.com/anhhuynh1011/',
   GITHUB_URL: 'https://github.com/AnhHuynh1999',
+  LINKEDIN_URL: 'https://www.linkedin.com/in/anh-hu%E1%BB%B3nh-640389290/',
   TELEGRAM_URL: 'https://t.me/anhhuynh1999'
 }

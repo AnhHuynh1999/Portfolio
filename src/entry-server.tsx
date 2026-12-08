@@ -52,12 +52,14 @@ const social = (meta: IMeta, site: string, lang: TLang) => [
 const person = (site: string) => ({
   '@type': 'Person',
   '@id': `${site}/#person`,
-  name: APP_DATA.NAME,
+  name: APP_DATA.FULL_NAME,
+  alternateName: [APP_DATA.NAME, 'Huynh Bao Anh'],
   jobTitle: APP_DATA.ROLE,
   url: `${site}/`,
   image: site + avatar,
   sameAs: [
     APP_DATA.GITHUB_URL,
+    APP_DATA.LINKEDIN_URL,
     APP_DATA.FACEBOOK_URL,
     APP_DATA.INSTAGRAM_URL,
     APP_DATA.YOUTUBE_URL,

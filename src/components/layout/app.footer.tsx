@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { APP_DATA } from '@/helpers/data'
 import { useClientValue } from '@/helpers/useClientValue'
-import { FaGithub, FaFacebook, FaInstagram, FaTiktok, FaYoutube, FaHeart, FaTelegram } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaFacebook, FaInstagram, FaTiktok, FaYoutube, FaHeart, FaTelegram } from 'react-icons/fa'
 
 const AppFooter = () => {
   const { t } = useTranslation()
@@ -47,6 +47,15 @@ const AppFooter = () => {
                 title='GitHub'
               >
                 <FaGithub size={18} />
+              </a>
+              <a
+                href={APP_DATA.LINKEDIN_URL}
+                target='_blank'
+                rel='noreferrer'
+                className='social-icon-btn linkedin'
+                title='LinkedIn'
+              >
+                <FaLinkedin size={18} />
               </a>
               <a
                 href={APP_DATA.FACEBOOK_URL}

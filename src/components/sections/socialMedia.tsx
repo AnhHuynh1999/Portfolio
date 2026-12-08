@@ -1,5 +1,5 @@
 import { APP_DATA } from '@/helpers/data'
-import { FaFacebook, FaGithub, FaInstagram, FaTiktok, FaYoutube, FaTelegram } from 'react-icons/fa'
+import { FaFacebook, FaGithub, FaLinkedin, FaInstagram, FaTiktok, FaYoutube, FaTelegram } from 'react-icons/fa'
 
 const Socialmedia = () => {
   return (
@@ -12,6 +12,15 @@ const Socialmedia = () => {
         title='GitHub Profile'
       >
         <FaGithub size={20} />
+      </a>
+      <a
+        className='social-icon-btn linkedin'
+        target='_blank'
+        rel='noreferrer'
+        href={APP_DATA.LINKEDIN_URL}
+        title='LinkedIn Profile'
+      >
+        <FaLinkedin size={20} />
       </a>
       <a
         className='social-icon-btn facebook'
