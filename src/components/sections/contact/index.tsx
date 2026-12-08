@@ -116,9 +116,13 @@ const Contact = () => {
                   </div>
                   <div>
                     <div className='text-muted small fw-semibold'>{t('contact.emailLabel')}</div>
-                    <div className='fw-bold text-primary mb-1' style={{ fontSize: '0.95rem' }}>
+                    <a
+                      href={`mailto:${APP_DATA.EMAIL}`}
+                      className='d-block fw-bold text-primary text-decoration-none mb-1'
+                      style={{ fontSize: '0.95rem' }}
+                    >
                       {APP_DATA.EMAIL}
-                    </div>
+                    </a>
                     <button
                       onClick={handleCopyEmail}
                       className='btn btn-sm p-0 text-muted d-inline-flex align-items-center gap-1 contact-copy-btn'
@@ -153,9 +157,13 @@ const Contact = () => {
                   </div>
                   <div>
                     <div className='text-muted small fw-semibold'>{t('contact.phoneLabel')}</div>
-                    <div className='fw-bold' style={{ fontSize: '0.95rem' }}>
+                    <a
+                      href={`tel:${APP_DATA.PHONE.replace(/\s/g, '')}`}
+                      className='d-block fw-bold text-reset text-decoration-none'
+                      style={{ fontSize: '0.95rem' }}
+                    >
                       {APP_DATA.PHONE}
-                    </div>
+                    </a>
                   </div>
                 </div>
 

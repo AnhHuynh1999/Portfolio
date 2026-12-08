@@ -13,10 +13,13 @@ const lang = langOf(location.pathname)
 const router = createBrowserRouter(routes(lang), { basename: lang === 'en' ? '/en' : '/' })
 
 const el = document.getElementById('root')!
-// A filter link (/project?tech=x) must not show the unfiltered prerendered list: render fresh instead.
-if (document.documentElement.hasAttribute('data-filtered')) {
+// Render fresh instead of hydrating when the prerendered HTML is not this address's: a filter link
+// (/project?tech=x) must not show the unfiltered list, and 404.html is the Vietnamese not-found page for any address.
+const html = document.documentElement
+if (html.hasAttribute('data-filtered') || html.hasAttribute('data-not-found')) {
   el.textContent = ''
-  document.documentElement.removeAttribute('data-filtered')
+  html.removeAttribute('data-filtered')
+  html.removeAttribute('data-not-found')
 }
 
 const app = (

@@ -11,10 +11,12 @@ export const toLang = (path: string, lang: TLang) => {
   return base === '/' ? '/en' : `/en${base}`
 }
 
-/** Search-result description: cut at the last whole word with `…`, at most `max` characters in total. */
+/** Search-result description, at most `max` characters: whole sentences when they say enough, else cut at the last whole word with `…`. */
 // ponytail: automatic cut; upgrade = an optional hand-written short description per project
 export const clip = (text: string, max = 160) => {
   if (text.length <= max) return text
+  const stop = Math.max(...['. ', '! ', '? '].map((end) => text.lastIndexOf(end, max - 1)))
+  if (stop >= 70) return text.slice(0, stop + 1)
   const space = text.lastIndexOf(' ', max - 1)
   const head = space > 0 ? text.slice(0, space) : text.slice(0, max - 1)
   return head.replace(/[\s,.;:—–-]+$/, '') + '…'

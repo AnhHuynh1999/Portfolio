@@ -1,6 +1,6 @@
 import vi from '@/locales/vi/translation.json'
 import en from '@/locales/en/translation.json'
-import { APP_DATA, PROJECTS } from '@/helpers/data'
+import { PROJECTS } from '@/helpers/data'
 import { clip, type TLang } from '@/helpers/seo'
 
 const TEXT = { vi, en }
@@ -20,7 +20,8 @@ export const getMeta = (path: string, lang: TLang): IMeta | null => {
   const project = PROJECTS.find((x) => `/project/${x.slug}` === p)
   if (!project) return null
   return {
-    title: `${project.title} | ${APP_DATA.NAME}`,
+    // Same "— Bảo Anh" suffix as the titles in the translation files.
+    title: `${project.title} — Bảo Anh`,
     description: clip(project.description[lang] || project.description.vi)
   }
 }

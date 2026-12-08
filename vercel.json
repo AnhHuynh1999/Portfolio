@@ -6,7 +6,9 @@
       "has": [{ "type": "host", "value": "portfolio-two-azure-14.vercel.app" }],
       "destination": "https://www.baoanhit.io.vn/:path",
       "permanent": true
-    }
+    },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:path(.*)/index.html", "destination": "/:path", "permanent": true }
   ],
   "headers": [
     {

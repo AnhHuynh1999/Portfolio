@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 
 const SITE = (process.env.SITE_URL || 'https://www.baoanhit.io.vn').replace(/\/+$/, '')
 const dist = path.resolve('dist')
-const { render, shellHead, esc, alternates, PUBLIC_PATHS, NAMES_KEPT, toLang } = await import(
+const { render, renderNotFound, shellHead, esc, alternates, PUBLIC_PATHS, NAMES_KEPT, toLang } = await import(
   pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href
 )
 
@@ -61,10 +61,15 @@ for (const lang of ['vi', 'en']) {
   }
 }
 
-// Empty shells: unknown addresses get 404.html (status 404 on Vercel, which serves it when no file matches);
-// personal pages stay reachable by link but carry noindex. Neither goes in the site map or robots.txt.
+// Unknown addresses get 404.html (status 404 on Vercel, which serves it when no file matches): the not-found
+// page with its heading and links, marked so main.tsx renders it fresh for the real address and language.
+// Personal pages are an empty shell, reachable by link but noindex. Neither goes in the site map or robots.txt.
+const notFound = await renderNotFound(SITE)
+write(
+  path.join(dist, '404.html'),
+  fill(notFound.head, notFound.app, 'vi').replace('<html lang="vi"', '<html lang="vi" data-not-found')
+)
 const shell = fill(shellHead(SITE), '', 'vi')
-write(path.join(dist, '404.html'), shell)
 for (const hidden of ['/love', '/crush', '/to-tinh']) write(fileOf(hidden), shell)
 
 const urlTag = (p) =>

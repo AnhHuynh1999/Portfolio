@@ -305,7 +305,7 @@ pre {
   border-radius: 9999px;
   background: rgba(139, 92, 246, 0.1);
   border: 1px solid rgba(139, 92, 246, 0.25);
-  color: var(--accent-purple);
+  color: #a78bfa; /* lighter than --accent-purple: ≥ 4.5:1 on the dark glass */
   font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1790,4 +1790,9 @@ html[lang='vi'] {
 
 [data-bs-theme='light'] .text-primary {
   color: #0b5ed7 !important;
+}
+
+/* Dark theme: Bootstrap's #0d6efd is only ~4.2:1 on the dark glass */
+[data-bs-theme='dark'] .text-primary {
+  color: #60a5fa !important;
 }

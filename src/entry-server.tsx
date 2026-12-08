@@ -43,7 +43,9 @@ const social = (meta: IMeta, site: string, lang: TLang) => [
   tag('property', 'og:image', `${site}/og.png`),
   tag('property', 'og:image:width', '1200'),
   tag('property', 'og:image:height', '630'),
-  tag('name', 'twitter:card', 'summary_large_image')
+  tag('property', 'og:image:alt', `${APP_DATA.NAME} — ${APP_DATA.ROLE}: React, TypeScript, Node.js, NestJS`),
+  tag('name', 'twitter:card', 'summary_large_image'),
+  tag('name', 'twitter:image', `${site}/og.png`)
 ]
 
 // No email or phone: they would only feed spam lists.
@@ -88,8 +90,26 @@ const structured = (path: string, lang: TLang, site: string, url: string) => {
       mainEntity: me
     }
   }
+  if (path === '/project') {
+    return {
+      '@type': 'CollectionPage',
+      '@id': `${url}#webpage`,
+      url,
+      inLanguage: lang,
+      isPartOf: { '@id': websiteId },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: PROJECTS.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.title,
+          url: site + toLang(`/project/${p.slug}`, lang)
+        }))
+      }
+    }
+  }
   const project = PROJECTS.find((p) => `/project/${p.slug}` === path)
-  if (!project) return null // the projects list has none
+  if (!project) return null
 
   const sameAs = [project.demoLink, project.privateSource ? undefined : project.githubLink].filter(Boolean)
   const crumbs = [
@@ -120,21 +140,24 @@ const structured = (path: string, lang: TLang, site: string, url: string) => {
   }
 }
 
-export async function render(path: string, lang: TLang, site: string) {
-  const meta = getMeta(path, lang)
-  if (!meta) throw new Error(`No title or description for ${path}`)
-
+const renderApp = async (address: string, lang: TLang, site: string) => {
   await i18n.changeLanguage(lang)
   const { query, dataRoutes } = createStaticHandler(routes(lang), { basename: lang === 'en' ? '/en' : '/' })
-  const ctx = await query(new Request(site + toLang(path, lang)))
-  if (ctx instanceof Response) throw new Error(`${path} answered with a redirect`)
+  const ctx = await query(new Request(site + address))
+  if (ctx instanceof Response) throw new Error(`${address} answered with a redirect`)
 
-  const app = renderToString(
+  return renderToString(
     <AppContextProvider>
       <StaticRouterProvider router={createStaticRouter(dataRoutes, ctx)} context={ctx} hydrate={false} />
     </AppContextProvider>
   )
+}
 
+export async function render(path: string, lang: TLang, site: string) {
+  const meta = getMeta(path, lang)
+  if (!meta) throw new Error(`No title or description for ${path}`)
+
+  const app = await renderApp(toLang(path, lang), lang, site)
   const url = site + toLang(path, lang)
   const data = structured(path, lang, site, url)
   const head = [
@@ -149,13 +172,20 @@ export async function render(path: string, lang: TLang, site: string) {
   return { app, meta, head: head.join('\n    ') }
 }
 
-// 404.html and the personal pages: an empty app shell that search engines must not index.
-export function shellHead(site: string) {
+// 404.html and the personal pages: a head that search engines must not index.
+export function shellHead(site: string, title?: string) {
   const meta = getMeta('/', 'vi')!
   return [
-    `<title>${esc(meta.title)}</title>`,
+    `<title>${esc(title ?? meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}">`,
     '<meta name="robots" content="noindex">',
     ...social(meta, site, 'vi')
   ].join('\n    ')
+}
+
+// 404.html: the not-found page as ready-made HTML, so crawlers get a heading and links back.
+// The browser renders it again for the real address (see main.tsx), so the language always matches.
+export async function renderNotFound(site: string) {
+  const app = await renderApp('/404', 'vi', site)
+  return { app, head: shellHead(site, i18n.t('titles.notFound')) }
 }
