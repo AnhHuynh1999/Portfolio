@@ -1,0 +1,8 @@
+{
+  "name": "bao-anh-it",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "module": "dist/index.js",
+  "types": "dist/types/.design-sync/pkg/index.d.ts"
+}

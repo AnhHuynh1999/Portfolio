@@ -1,0 +1,50 @@
+{
+  "shape": "package",
+  "pkg": "bao-anh-it",
+  "globalName": "BaoAnhIT",
+  "buildCmd": "npx vite build -c .design-sync/pkg/vite.config.ts && npx tsc -p .design-sync/pkg/tsconfig.json",
+  "entry": ".design-sync/pkg/dist/index.js",
+  "srcDir": "../../src",
+  "cssEntry": "dist/style.css",
+  "provider": {
+    "component": "DSProvider"
+  },
+  "componentSrcMap": {
+    "DSProvider": null,
+    "AppHeader": "../../src/components/layout/app.header.tsx",
+    "AppFooter": "../../src/components/layout/app.footer.tsx",
+    "CommandPalette": "../../src/components/share/command-palette.tsx",
+    "ScrollToTop": "../../src/components/share/scroll-to-top.tsx",
+    "ProjectCard": "../../src/components/sections/project/project.card.tsx",
+    "ProjectImage": "../../src/components/sections/project/project.card.tsx",
+    "ProjectLinks": "../../src/components/sections/project/project.card.tsx",
+    "SocialMedia": "../../src/components/sections/socialMedia.tsx",
+    "Divider": "../../src/components/sections/divider.tsx",
+    "HeroLeft": "../../src/components/sections/hero/hero.left.tsx",
+    "HeroRight": "../../src/components/sections/hero/hero.right.tsx",
+    "Introduction": "../../src/components/sections/introduction/index.tsx",
+    "Skill": "../../src/components/sections/skill/index.tsx",
+    "ProjectSection": "../../src/components/sections/project/index.tsx",
+    "Testimonial": "../../src/components/sections/testimonial/index.tsx",
+    "GithubActivity": "../../src/components/sections/github/index.tsx",
+    "Contact": "../../src/components/sections/contact/index.tsx",
+    "About": "../../src/components/sections/about/index.tsx",
+    "Experience": "../../src/components/sections/experience/index.tsx"
+  },
+  "overrides": {
+    "AppHeader": {
+      "cardMode": "single",
+      "primaryStory": "Default",
+      "viewport": "1280x180"
+    },
+    "CommandPalette": {
+      "cardMode": "single",
+      "primaryStory": "Open",
+      "viewport": "900x600"
+    },
+    "ProjectCard": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
