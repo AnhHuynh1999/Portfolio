@@ -6,16 +6,20 @@ import { AppContextProvider } from 'components/context/app.context'
 import { routes } from '@/routes'
 import { getMeta, type IMeta } from '@/helpers/meta'
 import { toLang, type TLang } from '@/helpers/seo'
-import { APP_DATA, PROJECTS } from '@/helpers/data'
+import { APP_DATA, JOB, PROJECTS } from '@/helpers/data'
 import avatar from 'assets/svg/avatar.svg'
 
-export { toLang }
+export { toLang, JOB }
 
 // Every public page, language-free. Slugs must be unique or two pages would share an address.
 export const PUBLIC_PATHS = ['/', '/project', '/about', ...PROJECTS.map((p) => `/project/${p.slug}`)]
 
 // Proper names that stay Vietnamese on English pages (FR-019 check).
-export const NAMES_KEPT = ['Bảo Anh', 'Tiếng Việt', ...PROJECTS.map((p) => p.title.split(' - ')[0])]
+// The full name goes first: names are removed in order, and "Bảo Anh" first would leave "Huỳnh" behind.
+export const NAMES_KEPT = [APP_DATA.FULL_NAME, 'Bảo Anh', 'Tiếng Việt', ...PROJECTS.map((p) => p.title.split(' - ')[0])]
+
+// Texts that may only appear while open to work (build check, contract C3/C4).
+export const JOB_MARKERS = (['vi', 'en'] as const).map((lng) => i18n.getFixedT(lng)('job.badge'))
 
 // The same vi/en/x-default trio goes in each page's head and in the site map.
 export const alternates = (path: string) =>
@@ -52,12 +56,19 @@ const social = (meta: IMeta, site: string, lang: TLang) => [
 const person = (site: string) => ({
   '@type': 'Person',
   '@id': `${site}/#person`,
-  name: APP_DATA.NAME,
+  name: APP_DATA.FULL_NAME,
+  alternateName: [APP_DATA.NAME, 'Huynh Bao Anh'],
   jobTitle: APP_DATA.ROLE,
+  hasOccupation: { '@type': 'Occupation', name: APP_DATA.ROLE, skills: 'React, Next.js, TypeScript, Node.js, NestJS' },
+  knowsAbout: ['React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS'],
+  knowsLanguage: ['vi', 'en'],
+  // Same words as the visible badge (FR-006). i18n is already in the page's language here.
+  ...(JOB.OPEN ? { seeks: { '@type': 'Demand', name: i18n.t('job.badge') } } : {}),
   url: `${site}/`,
   image: site + avatar,
   sameAs: [
     APP_DATA.GITHUB_URL,
+    APP_DATA.LINKEDIN_URL,
     APP_DATA.FACEBOOK_URL,
     APP_DATA.INSTAGRAM_URL,
     APP_DATA.YOUTUBE_URL,
@@ -174,7 +185,9 @@ export async function render(path: string, lang: TLang, site: string) {
 
 // 404.html and the personal pages: a head that search engines must not index.
 export function shellHead(site: string, title?: string) {
-  const meta = getMeta('/', 'vi')!
+  // Plain Home texts, not getMeta: personal pages carry no job messages (spec edge case).
+  const vi = i18n.getFixedT('vi')
+  const meta = { title: vi('titles.home'), description: vi('seo.home') }
   return [
     `<title>${esc(title ?? meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}">`,

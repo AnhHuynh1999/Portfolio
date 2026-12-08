@@ -9,7 +9,6 @@
     "contactMe": "Kết nối ngay"
   },
   "heroSection": {
-    "available": "Sẵn sàng nhận dự án mới",
     "hi": "Xin chào, tôi là",
     "im": "Tôi là",
     "role": "Kỹ Sư Fullstack Developer",
@@ -124,7 +123,7 @@
   "about": {
     "badge": "CÂU CHUYỆN CỦA TÔI",
     "title": "Về Bảo Anh",
-    "description1": "Xin chào! Tôi là Bảo Anh, một Kỹ sư phần mềm Fullstack đam mê công nghệ đến từ Đồng Tháp & TP. Hồ Chí Minh, Việt Nam.",
+    "description1": "Xin chào! Tôi là Huỳnh Bảo Anh, một Kỹ sư phần mềm Fullstack đam mê công nghệ đến từ Đồng Tháp & TP. Hồ Chí Minh, Việt Nam.",
     "description2": "Tôi tốt nghiệp Cử nhân Kỹ sư Công nghệ thông tin tại Trường Đại học Công nghiệp Thành phố Hồ Chí Minh (IUH) với định hướng Kỹ thuật phần mềm.",
     "description3": "Với hơn 4 năm kinh nghiệm thực chiến trong các dự án web quy mô vừa và lớn, tôi tập trung vào việc tạo ra các sản phẩm sạch, hiệu năng cao và giải quyết triệt để bài toán kinh doanh của khách hàng.",
     "description4": "Ngoài giờ lập trình, tôi thường tái tạo năng lượng với những hoạt động lành mạnh:",
@@ -195,5 +194,23 @@
     "client": "Khách hàng",
     "mentor": "Người hướng dẫn",
     "profile": "Hồ sơ"
+  },
+  "job": {
+    "badge": "Đang tìm việc Fullstack remote · UTC+7",
+    "titleHome": "Huỳnh Bảo Anh — Fullstack Developer remote",
+    "titleAbout": "Giới thiệu — Huỳnh Bảo Anh, Fullstack Developer remote",
+    "seoHome": "Huỳnh Bảo Anh — Fullstack Developer tìm việc remote (làm việc từ xa): React, Next.js, Node.js, NestJS. Xem dự án và liên hệ.",
+    "seoAbout": "Huỳnh Bảo Anh — Fullstack Developer sẵn sàng làm việc remote, toàn thời gian hoặc hợp đồng dài hạn. React, Next.js, Node.js, NestJS.",
+    "contact": "Bạn đang tuyển Fullstack Developer làm remote, hoặc có dự án cần làm? Hãy nhắn cho tôi.",
+    "prefsTitle": "Mong muốn công việc",
+    "workLabel": "Hình thức",
+    "work": "Remote toàn thời gian hoặc hợp đồng dài hạn; vẫn nhận dự án freelance",
+    "zoneLabel": "Múi giờ",
+    "zone": "UTC+7 (giờ Việt Nam)",
+    "hoursLabel": "Giờ làm trùng với team",
+    "hours": "",
+    "langsLabel": "Ngôn ngữ",
+    "langs": "",
+    "cvOther": "Tải CV (tiếng Anh)"
   }
 }

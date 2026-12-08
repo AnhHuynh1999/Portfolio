@@ -112,8 +112,8 @@ export const EXPERIENCES: IExperienceItem[] = [
       en: 'Pyramid Software & Consulting Ltd'
     },
     duration: {
-      vi: '2019 - 2023',
-      en: '2019 - 2023'
+      vi: '2019 - 2023 · Vừa học vừa làm',
+      en: '2019 - 2023 · Part-time while studying'
     },
     location: {
       vi: 'Hồ Chí Minh, Việt Nam',
@@ -135,8 +135,21 @@ export const EXPERIENCES: IExperienceItem[] = [
   }
 ]
 
-// export const CV_LINK = 'https://drive.google.com/file/d/1GcWrg0EzjCvtzq4ySH6ir882OHTFVUuh/view?usp=sharing'
-export const CV_LINK = ''
+// One switch for every open-to-work message (FR-001). The CV stays available either way.
+export const JOB = {
+  OPEN: true,
+  // '' while that language's PDF is not in public/cv/ (the other language is offered instead).
+  // Owner to add: public/cv/Huynh-Bao-Anh-CV-vi.pdf and public/cv/Huynh-Bao-Anh-CV-en.pdf
+  CV: { vi: '', en: '' } as Record<'vi' | 'en', string>
+}
+
+// The CV in the page's language, else the other language's; null when there is none.
+export const cvFor = (lang: 'vi' | 'en') => {
+  const other = lang === 'vi' ? 'en' : 'vi'
+  if (JOB.CV[lang]) return { href: JOB.CV[lang], lang }
+  if (JOB.CV[other]) return { href: JOB.CV[other], lang: other }
+  return null
+}
 
 export const EDUCATIONS = [
   {
@@ -190,7 +203,7 @@ export const STATS_DATA = [
   },
   {
     id: 2,
-    number: '15+',
+    number: '13+',
     label: {
       vi: 'Dự án hoàn thành',
       en: 'Projects Completed'
@@ -201,7 +214,7 @@ export const STATS_DATA = [
     number: '100%',
     label: {
       vi: 'Cam kết chất lượng',
-      en: 'Client Satisfaction'
+      en: 'Quality Commitment'
     }
   },
   {
@@ -677,6 +690,7 @@ export const PROJECTS: IProjectItem[] = [
 
 export const APP_DATA = {
   NAME: 'Bảo Anh IT',
+  FULL_NAME: 'Huỳnh Bảo Anh',
   ROLE: 'Fullstack Developer',
   EMAIL: 'huynhbaoanh1011@gmail.com',
   PHONE: '+84 708 405 127',
@@ -686,5 +700,6 @@ export const APP_DATA = {
   INSTAGRAM_URL: 'https://www.instagram.com/anhhuynhhhhhh/',
   FACEBOOK_URL: 'https://www.facebook.com/anhhuynh1011/',
   GITHUB_URL: 'https://github.com/AnhHuynh1999',
+  LINKEDIN_URL: 'https://www.linkedin.com/in/anh-hu%E1%BB%B3nh-640389290/',
   TELEGRAM_URL: 'https://t.me/anhhuynh1999'
 }
